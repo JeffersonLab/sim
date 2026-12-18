@@ -92,7 +92,7 @@ The sync pages also read GitHub's and code.jlab.org's web APIs and three JLab we
 | [PMD](https://pmd.github.io/) | Static analysis | Maven Central, through Gradle's `pmd` plugin | BSD-style | Active |
 | [SpotBugs](https://spotbugs.github.io/) | Static analysis | Gradle Plugin Portal | Plugin Apache-2.0; SpotBugs LGPL-2.1 | Active |
 | [gvenzl/oracle-xe](https://github.com/gvenzl/oci-oracle-xe) image | Oracle database for development and tests | Docker Hub | Image scripts Apache-2.0; Oracle Database XE under Oracle's terms | Repository last changed in December 2024 |
-| [jeffersonlab/wildfly](https://github.com/JeffersonLab/wildfly) and [jeffersonlab/keycloak](https://github.com/JeffersonLab/keycloak) images | WildFly and Keycloak, set up for development, tests and the demo image | Docker Hub | MIT | JLab's own; active, latest is 4.1.0 (November 2026) |
+| [jeffersonlab/wildfly](https://github.com/JeffersonLab/wildfly) and [jeffersonlab/keycloak](https://github.com/JeffersonLab/keycloak) images | WildFly and Keycloak, set up for development, tests and the demo image | Docker Hub | MIT | JLab's own; active, latest is 4.2.0 (December 2026) |
 | [MailHog](https://github.com/mailhog/MailHog) image | Catches email in development and tests | Docker Hub | MIT | Unmaintained: last release 1.0.1 (August 2020) |
 | [nginx](https://nginx.org/) image | Serves the sync stand-in's fixed data | Docker Hub | BSD-2-Clause | Active |
 | [Zensical](https://zensical.org/) | Builds the user guide website | PyPI, pinned by `uv.lock` | MIT | Active |
@@ -165,7 +165,7 @@ FRONTEND_SERVER_URL=https://localhost:8443
 ```
 Further, the local DataSource must also leverage localhost port forwarding so the `standalone.xml` connection-url field should be: `jdbc:oracle:thin:@//localhost:1521/xepdb1`.
 
-The [server](https://github.com/JeffersonLab/wildfly/blob/main/scripts/server-setup.sh) and [app](https://github.com/JeffersonLab/wildfly/blob/main/scripts/app-setup.sh) setup scripts can be used to setup a local instance of Wildfly.
+The [wildfly-lib.sh](https://github.com/JeffersonLab/wildfly/blob/main/scripts/wildfly-lib.sh) setup functions can be used to set up a local instance of Wildfly, as the [Dockerfile](https://github.com/JeffersonLab/sim/blob/main/Dockerfile) does.
 
 ### Test
 Unit tests run with the build (`gradlew build`, or `gradlew test` alone).  Integration tests send requests to a running app and its services, and log in as the test accounts, so start them first with `docker compose -f build.yaml up -d --build --wait`, then run:
